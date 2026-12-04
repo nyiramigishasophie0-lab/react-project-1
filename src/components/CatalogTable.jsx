@@ -11,7 +11,16 @@ export function CatalogTable({ rows, onEdit, onOpen }) {
     <div className="table-wrap">
       <table>
         <TableHead />
-        <tbody></tbody>
+        <tbody>
+          {rows.map((row) => (
+            <MovieRow
+              key={row.id}
+              movie={row}
+              onEdit={onEdit}
+              onOpen={onOpen}
+            />
+          ))}
+        </tbody>
       </table>
     </div>
   );
