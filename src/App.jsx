@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AppShell } from "./components/AppShell";
-import { Chatbot } from "./components/chatbot";
+import { Chatbot } from "./components/Chatbot";
 import { CatalogTable } from "./components/CatalogTable";
 import { CatalogToolbar } from "./components/CatalogToolbar";
 import { CategoryStats } from "./components/CategoryStats";
