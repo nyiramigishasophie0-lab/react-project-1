@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { AppShell } from "./components/AppShell";
+import { Chatbot } from "./components/chatbot";
 import { CatalogTable } from "./components/CatalogTable";
 import { CatalogToolbar } from "./components/CatalogToolbar";
 import { CategoryStats } from "./components/CategoryStats";
@@ -14,6 +15,7 @@ import { StaticPreview } from "./components/StaticPreview";
 import { useCatalog } from "./state/useCatalog";
 import { usePaging } from "./state/usePaging";
 import { useSort } from "./state/useSort";
+
 
 export default function App() {
   const { products, setProducts, error, setError } = useCatalog();
@@ -55,8 +57,16 @@ export default function App() {
           />
           <PaginationBar page={page} pageCount={pageCount} onPage={setPage} />
         </section>
+     
+<div className="form-chat-layout">
+  <MovieForm
+    setMovies={setProducts}
+    setError={setError}
+  />
 
-        <MovieForm setMovies={setProducts} setError={setError} />
+  <Chatbot shows={products} />
+</div>
+
       </main>
       <SiteFooter />
       <EditDialog
