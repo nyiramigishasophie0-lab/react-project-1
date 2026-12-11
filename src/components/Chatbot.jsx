@@ -39,20 +39,31 @@ export function Chatbot({ shows = [] }) {
         }),
       });
 
-      const data = await response.json();
+      const text = await response.text();
+
+      let data;
+
+      try {
+        data = JSON.parse(text);
+      } catch {
+        console.error("Invalid server response:", text);
+        throw new Error(
+          `Invalid server response. Status: ${response.status}. Check Netlify Function logs.`
+        );
+      }
 
       if (!response.ok) {
-        throw new Error(data.reply || "Unable to connect to Claude.");
+        throw new Error(data.error || "Unable to connect to Claude.");
+      }
+
+      if (!data.reply) {
+        throw new Error("Claude did not return a reply.");
       }
 
       setMessages((previous) => [
         ...previous,
-        {
-          text: data.reply,
-          sender: "bot",
-        },
+        { text: data.reply, sender: "bot" },
       ]);
-
     } catch (error) {
       console.error("Chatbot error:", error);
 
@@ -63,7 +74,6 @@ export function Chatbot({ shows = [] }) {
           sender: "bot",
         },
       ]);
-
     } finally {
       setLoading(false);
     }
@@ -71,14 +81,29 @@ export function Chatbot({ shows = [] }) {
 
   return (
     <section className="chatbot">
-      <h2>Marquee AI</h2>
+      <h2>Sophie AI</h2>
 
       <p>Ask me anything about TV shows!</p>
 
       <div className="chat-messages">
         {messages.length === 0 && (
           <p className="chat-welcome">
-            Hello! Ask me about your favorite TV shows.
+            Hello! Welcome to Marquee TV Shows Catalog. I'm Marquee AI,
+            and I'm here to help you discover your next favorite show.
+            Here are a few things I can help with:
+            <br />
+            Find shows by genre: drama, comedy, sci-fi, horror, crime,
+            anime, and more.
+            <br />
+            Recommend shows based on what you like.
+            <br />
+            Find highest-rated and newest shows in the catalog.
+            <br />
+            Show details: ratings, years, and descriptions.
+            <br />
+            Catalog stats: counts, averages, and more.
+            <br />
+            What are you in the mood to watch today?
           </p>
         )}
 
@@ -89,9 +114,7 @@ export function Chatbot({ shows = [] }) {
         ))}
 
         {loading && (
-          <div className="message bot">
-            Thinking...
-          </div>
+          <div className="message bot">Thinking...</div>
         )}
       </div>
 
